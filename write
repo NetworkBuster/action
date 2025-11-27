@@ -1,0 +1,7 @@
+- name: Write Google Credentials
+  run: echo "$GOOGLE_APPLICATION_CREDENTIALS_JSON" > $HOME/gcloud-key.json
+  env:
+    GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_JSON }}
+
+- name: Set GOOGLE_APPLICATION_CREDENTIALS
+  run: export GOOGLE_APPLICATION_CREDENTIALS="$HOME/gcloud-key.json"
